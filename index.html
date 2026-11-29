@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>PalletLine Wholesale | Northampton B2B Trade & Cash & Carry</title>
+  <meta name="description" content="Northampton B2B trade wholesale supplier. Free 1-3 day delivery across Northamptonshire, weight-quoted delivery outside Northamptonshire, Cash or BACS on delivery.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PalletLine Wholesale | Northampton B2B Trade">
+  <meta property="og:description" content="Bulk trade stock for independent shops, cafés & clubs. Free 1-3 day delivery across Northamptonshire; outside Northamptonshire priced by order weight.">
+  <meta property="og:image" content="https://i.ibb.co/My6H9MPJ/-Cola-Original-1-5-L-CZ.webp">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e40af'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='26'%3EPLW%3C/text%3E%3C/svg%3E">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     ::-webkit-scrollbar { width: 8px; }
@@ -11,43 +20,55 @@
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     html { scroll-behavior: smooth; }
-    /* Hide default number input arrows for cleaner mobile touch buttons */
     input[type=number]::-webkit-inner-spin-button, 
     input[type=number]::-webkit-outer-spin-button { 
       -webkit-appearance: none; 
       margin: 0; 
     }
     input[type=number] { -moz-appearance: textfield; }
+
+    @media print {
+      body > *:not(#confirmationModal) { display: none !important; }
+      #confirmationModal { position: static !important; background: none !important; padding: 0 !important; }
+      #confirmationModal .no-print { display: none !important; }
+      #confirmationModal > div { box-shadow: none !important; max-width: 100% !important; max-height: none !important; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
   <!-- Top Trade Banner -->
-  <div class="bg-slate-900 text-slate-200 text-[11px] sm:text-xs py-2 px-3 text-center font-medium leading-snug">
+  <div class="bg-slate-950 text-slate-200 text-[11px] sm:text-xs py-2 px-3 text-center font-medium leading-snug border-b border-slate-800">
     <span class="bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded mr-1.5">Price Guarantee</span> 
-    <span class="font-bold text-amber-400">BEATING MAJOR WHOLESALERS</span> • Free Next-Day Delivery Across Northampton (NN1–NN7)
+    <span class="font-bold text-amber-400">BEATING MAJOR WHOLESALERS</span> • Free 1–3 Day Delivery Across Northamptonshire
   </div>
 
-  <!-- Navigation Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+  <!-- Dark Navigation Header -->
+  <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-30 shadow-md text-white">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
       <div class="flex items-center gap-4 sm:gap-6 min-w-0">
-        <a href="#" class="flex items-center gap-2.5 min-w-0">
-          <!-- Logo Container -->
-          <div class="bg-blue-800 text-white p-2 sm:p-2.5 rounded-xl font-black tracking-tighter text-lg sm:text-xl leading-none shadow-sm flex items-center justify-center shrink-0">
-            <img src="logo.png" alt="PalletLine Wholesale Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="h-7 sm:h-8 w-auto object-contain max-h-10">
-            <span style="display:none;">PLW</span>
+        <!-- Top-Left Logo + Brand Text -->
+        <a href="#" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="h-10 sm:h-12 min-w-[44px] sm:min-w-[52px] px-2 rounded-xl bg-slate-950 border border-slate-700/80 flex items-center justify-center overflow-hidden shrink-0">
+            <img 
+              id="topLeftLogo" 
+              src="logo.png" 
+              alt="PalletLine Wholesale Logo" 
+              onerror="this.style.display='none'; document.getElementById('topLeftLogoFallback').style.display='inline-flex';" 
+              class="h-8 sm:h-10 w-auto max-w-[120px] object-contain"
+            >
+            <span id="topLeftLogoFallback" style="display:none;" class="text-[10px] font-black uppercase tracking-wider text-amber-400 px-1">Logo</span>
           </div>
           <div class="truncate">
-            <span class="font-black text-lg sm:text-2xl tracking-tight text-slate-900 block leading-none truncate">PalletLine</span>
-            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-blue-700 block mt-0.5 truncate">Wholesale Northampton</span>
+            <span class="font-black text-lg sm:text-2xl tracking-tight text-white block leading-none truncate">PalletLine</span>
+            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-amber-400 block mt-0.5 truncate">Wholesale Northampton</span>
           </div>
         </a>
 
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-600">
-          <a href="#catalog" class="hover:text-blue-800 transition">Trade Catalog</a>
-          <a href="#about" class="hover:text-blue-800 transition">About Us & Price Guarantee</a>
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-300">
+          <a href="#catalog" class="hover:text-amber-400 transition">Trade Catalog</a>
+          <a href="#about" class="hover:text-amber-400 transition">About & Guarantee</a>
+          <a href="#company-info" class="hover:text-amber-400 transition">Company & VAT</a>
         </nav>
       </div>
 
@@ -61,8 +82,8 @@
             type="text" 
             id="searchInput" 
             onkeyup="filterProducts()" 
-            placeholder="Search Coca-Cola, Blue Roll, Bleach, Water..." 
-            class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-100 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-700 focus:bg-white transition"
+            placeholder="Search Coca-Cola, Diet Coke, SKU..." 
+            class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-800 text-white placeholder-slate-400 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-slate-950 transition"
           >
         </div>
       </div>
@@ -70,7 +91,7 @@
       <!-- Basket Button -->
       <button 
         onclick="toggleCart(true)" 
-        class="relative flex items-center gap-2 bg-blue-800 hover:bg-blue-900 active:scale-95 text-white px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm transition shadow-md shadow-blue-900/10 shrink-0"
+        class="relative flex items-center gap-2 bg-blue-700 hover:bg-blue-600 active:scale-95 text-white px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm transition shadow-md shadow-black/20 shrink-0"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -91,48 +112,50 @@
           type="text" 
           id="mobileSearchInput" 
           onkeyup="filterProducts()" 
-          placeholder="Search Coca-Cola, Blue Roll, Bleach..." 
-          class="w-full pl-9 pr-3 py-2 text-sm bg-slate-100 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-700 focus:bg-white"
+          placeholder="Search Coca-Cola, Diet Coke, SKU..." 
+          class="w-full pl-9 pr-3 py-2 text-sm bg-slate-800 text-white placeholder-slate-400 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-slate-950"
         >
       </div>
-      <div class="flex items-center justify-center gap-4 text-xs font-bold text-slate-600 pt-0.5">
-        <a href="#catalog" class="text-blue-800">Catalog</a>
-        <span class="text-slate-300">•</span>
-        <a href="#about" class="hover:text-blue-800">About & Price Guarantee</a>
+      <div class="flex items-center justify-center gap-4 text-xs font-bold text-slate-300 pt-0.5">
+        <a href="#catalog" class="text-amber-400">Catalog</a>
+        <span class="text-slate-600">•</span>
+        <a href="#about" class="hover:text-amber-400">About & Guarantee</a>
+        <span class="text-slate-600">•</span>
+        <a href="#company-info" class="hover:text-amber-400">Company & VAT</a>
       </div>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="bg-gradient-to-br from-slate-900 via-blue-950 to-blue-900 text-white py-8 sm:py-12 px-4 relative overflow-hidden">
+  <section class="bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white py-8 sm:py-12 px-4 relative overflow-hidden border-b border-slate-800">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 relative z-10">
       <div class="max-w-2xl">
-        <div class="inline-flex items-center gap-2 bg-blue-800/80 border border-blue-600/50 text-blue-100 text-[11px] sm:text-xs font-semibold px-3 py-1.5 rounded-full mb-3 sm:mb-4 shadow-sm">
+        <div class="inline-flex items-center gap-2 bg-blue-900/70 border border-blue-700/50 text-blue-100 text-[11px] sm:text-xs font-semibold px-3 py-1.5 rounded-full mb-3 sm:mb-4 shadow-sm">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           Northampton B2B Trade Warehouse
         </div>
         <h1 class="text-2xl sm:text-5xl font-black tracking-tight mb-3 sm:mb-4 leading-tight">
-          Wholesale Products <span class="text-amber-400 underline decoration-blue-500">Free Next-Day Delivery</span>
+          Wholesale Products <span class="text-amber-400 underline decoration-blue-500">Free 1–3 Day Northamptonshire Delivery</span>
         </h1>
         <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-5 sm:mb-6">
-          Supplying local convenience stores, off-licences, cafés, and clubs with bulk stock at prices guaranteed to beat known national wholesalers. Order online and pay via <strong>Cash on Delivery</strong> or <strong>Bank Transfer on Delivery</strong>.
+          Supplying local convenience stores, off-licences, cafés, and clubs with bulk stock at prices guaranteed to beat known national wholesalers. Free 1–3 day delivery around Northamptonshire; orders outside Northamptonshire are subject to change based on order weight. Pay via <strong>Cash on Delivery</strong> or <strong>Bank Transfer on Delivery</strong>.
         </p>
         <div class="flex flex-wrap gap-2 sm:gap-3 text-[11px] sm:text-xs font-semibold text-blue-100">
-          <div class="bg-white/10 px-3 py-1.5 sm:py-2 rounded-lg border border-white/10">✓ Guaranteed Lower Trade Prices</div>
+          <div class="bg-white/10 px-3 py-1.5 sm:py-2 rounded-lg border border-white/10">✓ Free 1–3 Day Northamptonshire Delivery</div>
           <div class="bg-white/10 px-3 py-1.5 sm:py-2 rounded-lg border border-white/10">✓ 20% Trade VAT Invoices</div>
           <div class="bg-white/10 px-3 py-1.5 sm:py-2 rounded-lg border border-white/10">✓ No Minimum Order</div>
         </div>
       </div>
-      <div class="w-full md:w-auto bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-6 text-sm md:min-w-[280px] shadow-xl">
+      <div class="w-full md:w-auto bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-6 text-sm md:min-w-[290px] shadow-xl">
         <div class="font-extrabold text-amber-400 mb-3 uppercase tracking-wider text-xs flex items-center gap-2">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           Quick Order Process
         </div>
         <ul class="space-y-2.5 sm:space-y-3 text-slate-200 text-xs">
-          <li class="flex items-center gap-2.5"><span class="bg-blue-700 text-white font-bold w-5 h-5 rounded-full flex items-center justify-center text-[10px] shrink-0">1</span> Check live warehouse stock & add cases</li>
-          <li class="flex items-center gap-2.5"><span class="bg-blue-700 text-white font-bold w-5 h-5 rounded-full flex items-center justify-center text-[10px] shrink-0">2</span> Enter your shop details & postcode</li>
+          <li class="flex items-center gap-2.5"><span class="bg-blue-700 text-white font-bold w-5 h-5 rounded-full flex items-center justify-center text-[10px] shrink-0">1</span> Click any product to inspect case specs & weight</li>
+          <li class="flex items-center gap-2.5"><span class="bg-blue-700 text-white font-bold w-5 h-5 rounded-full flex items-center justify-center text-[10px] shrink-0">2</span> Enter postcode to pick or type your address</li>
           <li class="flex items-center gap-2.5"><span class="bg-blue-700 text-white font-bold w-5 h-5 rounded-full flex items-center justify-center text-[10px] shrink-0">3</span> Select Cash or BACS on delivery</li>
-          <li class="flex items-center gap-2.5"><span class="bg-blue-700 text-white font-bold w-5 h-5 rounded-full flex items-center justify-center text-[10px] shrink-0">4</span> Receive free next-day delivery</li>
+          <li class="flex items-center gap-2.5"><span class="bg-blue-700 text-white font-bold w-5 h-5 rounded-full flex items-center justify-center text-[10px] shrink-0">4</span> Free 1–3 days in Northamptonshire (weight-quoted outside)</li>
         </ul>
       </div>
     </div>
@@ -140,6 +163,22 @@
 
   <!-- Main Catalog Section -->
   <main id="catalog" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- Saved Shop / Quick Reorder Banner -->
+    <div id="reorderBanner" class="hidden mb-6 bg-blue-50 border border-blue-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+      <div class="text-xs sm:text-sm text-slate-800">
+        <span class="font-black text-blue-900">Welcome back, <span id="savedShopLabel"></span></span>
+        <span class="text-slate-600 block sm:inline sm:ml-2">• Your shop details & previous basket are saved in this browser.</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="reorderLastBasket()" class="bg-blue-800 hover:bg-blue-900 text-white text-xs font-black px-4 py-2 rounded-xl transition shadow-xs">
+          Reorder Last Basket
+        </button>
+        <button type="button" onclick="clearSavedShop()" class="text-xs font-bold text-slate-500 hover:text-slate-800 px-2.5 py-2 rounded-xl transition">
+          Clear
+        </button>
+      </div>
+    </div>
     
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
       <div class="flex flex-wrap gap-2" id="categoryTabs">
@@ -149,12 +188,16 @@
         <button onclick="setCategory('Drinks')" class="cat-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition">
           Drinks
         </button>
+        <button onclick="setCategory('Alcohol')" class="cat-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition inline-flex items-center gap-1.5">
+          <span>Alcohol</span>
+          <span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-1.5 py-0.5 rounded">AWRS Pending</span>
+        </button>
         <button onclick="setCategory('Other')" class="cat-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition">
           Other
         </button>
       </div>
-      <div class="text-xs text-slate-500 font-semibold bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm flex items-center gap-2 self-start md:self-auto">
-        <span class="text-emerald-600 font-bold">Free Next-Day Delivery</span> on all Northampton orders
+      <div class="text-xs text-slate-600 font-semibold bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm flex items-center gap-2 self-start md:self-auto">
+        <span class="text-emerald-700 font-bold">Free 1–3 Day Delivery</span> in Northamptonshire • Click card for specs & RRP margin
       </div>
     </div>
 
@@ -167,38 +210,36 @@
   <section id="about" class="bg-white border-y border-slate-200 py-12 sm:py-16 px-4 mt-8">
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
       
-      <!-- Left Column: About Us Story -->
       <div class="lg:col-span-7 space-y-4 sm:space-y-5">
         <span class="inline-block bg-blue-50 text-blue-800 text-xs font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-lg border border-blue-100">
           About PalletLine Wholesale
         </span>
         <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
-          Built to Protect the Profit Margins of Independent Shops in Northampton
+          Built to Protect the Profit Margins of Independent Shops in Northamptonshire
         </h2>
         <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
           Based right here in Northampton, <strong>PalletLine Wholesale</strong> was founded with a single goal: to give independent convenience stores, off-licences, cafés, takeaways and clubs direct access to fast-moving products without the inflated overheads of massive national cash-and-carries.
         </p>
         <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-          Because we operate a lean local distribution model out of Northampton and source high-volume pallet lines directly, we pass those savings straight on to your till. You don't have to waste hours queuing at a depot or tying up cash flow upfront—we deliver free the very next day and let you pay by Cash or Bank Transfer once your stock is at your desired location.
+          We offer <strong>free 1–3 day delivery around Northamptonshire</strong>. Orders outside Northamptonshire are welcome and are <strong>subject to change based on order weight</strong>—we confirm exact carriage before dispatch and let you pay by Cash or Bank Transfer upon delivery.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-2">
           <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-            <div class="text-lg sm:text-xl font-black text-blue-800">100% Local</div>
-            <div class="text-xs text-slate-600 font-medium mt-1">Dedicated fleet serving around Northamptonshire.</div>
+            <div class="text-lg sm:text-xl font-black text-blue-800">Free 1–3 Days</div>
+            <div class="text-xs text-slate-600 font-medium mt-1">Across Northamptonshire with zero delivery charge.</div>
           </div>
           <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-            <div class="text-lg sm:text-xl font-black text-blue-800">Next-Day</div>
-            <div class="text-xs text-slate-600 font-medium mt-1">Free reliable drop-offs straight to your storeroom.</div>
+            <div class="text-lg sm:text-xl font-black text-blue-800">Weight-Based</div>
+            <div class="text-xs text-slate-600 font-medium mt-1">Outside Northamptonshire varies by total order weight.</div>
           </div>
           <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
             <div class="text-lg sm:text-xl font-black text-blue-800">Zero Risk</div>
-            <div class="text-xs text-slate-600 font-medium mt-1">Inspect your products before paying on delivery.</div>
+            <div class="text-xs text-slate-600 font-medium mt-1">Inspect your stock on delivery before paying.</div>
           </div>
         </div>
       </div>
 
-      <!-- Right Column: Wholesale Price-Beat Guarantee Card -->
       <div class="lg:col-span-5">
         <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-blue-800/40 relative overflow-hidden">
           <div class="inline-flex items-center gap-2 bg-amber-400 text-slate-900 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-lg mb-4">
@@ -208,7 +249,7 @@
             Guaranteed Better Pricing Than Known Wholesalers
           </h3>
           <p class="text-slate-300 text-sm leading-relaxed mb-5">
-            We are committed to being Northampton's best-value trade supplier. We are <strong>guaranteed to provide better pricing than known national wholesalers</strong> and major cash-and-carries on our products.
+            We are committed to being Northamptonshire's best-value trade supplier. We are <strong>guaranteed to provide better pricing than known national wholesalers</strong> and major cash-and-carries on our products.
           </p>
           <ul class="space-y-3 text-xs text-blue-100 border-t border-white/10 pt-5">
             <li class="flex items-start gap-2.5">
@@ -217,11 +258,11 @@
             </li>
             <li class="flex items-start gap-2.5">
               <span class="text-emerald-400 font-bold text-sm">✓</span>
-              <span><strong>No Hidden Delivery Fees:</strong> Unlike national depots that charge extra for drop-offs, our next-day delivery is completely free around Northamptonshire.</span>
+              <span><strong>Transparent Delivery Terms:</strong> Free 1–3 day delivery around Northamptonshire; outside Northamptonshire is subject to change based on order weight.</span>
             </li>
             <li class="flex items-start gap-2.5">
               <span class="text-emerald-400 font-bold text-sm">✓</span>
-              <span><strong>Price-Beat Assurance:</strong> Found a lower trade invoice price from a major wholesaler? Show our team and we will beat it.</span>
+              <span><strong>Price-Beat Assurance:</strong> Found a lower trade invoice price from a major wholesaler? Click any item to submit a price-beat request.</span>
             </li>
           </ul>
         </div>
@@ -230,39 +271,169 @@
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="bg-slate-900 text-slate-400 py-10 sm:py-12 px-4 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+  <!-- Footer with Companies House, VAT & Trade Terms -->
+  <footer id="company-info" class="bg-slate-900 text-slate-400 py-10 sm:py-12 px-4 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
       <div>
-        <div class="text-white font-black text-lg mb-3 flex items-center gap-2">
-          <span class="bg-blue-700 text-white px-2 py-0.5 rounded text-xs">PLW</span> PalletLine Wholesale Ltd
+        <div class="text-white font-black text-lg mb-3" id="footerCompanyName">
+          PalletLine Wholesale Ltd
         </div>
         <p class="leading-relaxed text-slate-400 text-xs">
-          Trusted B2B trade supplier for independent convenience stores, off-licences, takeaways, and commercial facilities throughout Northamptonshire.
+          Trusted B2B trade supplier for independent convenience stores, off-licences, takeaways, and commercial facilities across Northamptonshire and beyond.
         </p>
       </div>
+
       <div>
-        <div class="text-white font-bold mb-3 uppercase tracking-wider text-xs">Shipped from</div>
-        <p class="text-xs text-slate-300">Sandfield Close, Northampton</p>
-        <p class="text-xs text-slate-300">NN3 6AB</p>
+        <div class="text-white font-bold mb-3 uppercase tracking-wider text-xs">Companies House & VAT</div>
+        <ul class="space-y-1.5 text-xs text-slate-300">
+          <li><span class="text-slate-400">Registered Name:</span> <strong id="chLegalName">PalletLine Wholesale Ltd</strong></li>
+          <li><span class="text-slate-400">Company No:</span> <strong id="chNumber" class="text-white font-mono">17605954</strong></li>
+          <li><span class="text-slate-400">Jurisdiction:</span> <span id="chJurisdiction">England & Wales</span></li>
+          <li><span class="text-slate-400">VAT Number:</span> <strong id="companyVatNumber" class="text-amber-400 font-mono">GB N/A</strong></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="text-white font-bold mb-3 uppercase tracking-wider text-xs">Warehouse & Delivery Policy</div>
+        <p class="text-xs text-slate-300" id="footerAddressLine1">Sandfield Close, Northampton</p>
+        <p class="text-xs text-slate-300" id="footerAddressLine2">NN3 6AB, United Kingdom</p>
+        <p class="text-xs text-emerald-400 font-semibold mt-1.5">Free 1–3 Day Delivery: Northamptonshire only</p>
+        <p class="text-xs text-slate-400 mt-0.5">Outside Northamptonshire: Subject to change based on delivery location.</p>
         <p class="mt-2 text-xs text-amber-400 font-semibold">Trade Hotline: 07988 209946</p>
       </div>
+
       <div>
-        <div class="text-white font-bold mb-3 uppercase tracking-wider text-xs">Payment on Delivery Options</div>
+        <div class="text-white font-bold mb-3 uppercase tracking-wider text-xs">Payment & Inspection Terms</div>
         <p class="mb-1.5 text-xs">• <strong class="text-slate-200">Cash on Delivery:</strong> Paid directly to driver upon delivery.</p>
-        <p class="text-xs">• <strong class="text-slate-200">Bank Transfer on Delivery:</strong> Instant BACS upon unloading.</p>
+        <p class="mb-1.5 text-xs">• <strong class="text-slate-200">Bank Transfer on Delivery:</strong> Instant BACS upon unloading.</p>
+        <p class="text-xs text-slate-400">• <strong class="text-slate-200">Damages / Shortages:</strong> Please inspect cases on arrival and note any discrepancies before signing.</p>
       </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+      <p>© 2026 <span id="copyrightName">PalletLine Wholesale Ltd</span>. Registered in England & Wales.</p>
+      <p>B2B Trade Sales • Full UK VAT Invoices issued with every delivery.</p>
     </div>
   </footer>
 
-  <!-- Basket Drawer (Mobile Full-Width / Desktop Max-MD) -->
+  <!-- Product Details Modal -->
+  <div id="productModal" onclick="if(event.target === this) closeProductModal()" class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-2">
+          <span id="modalCategory" class="text-[10px] font-extrabold uppercase tracking-widest bg-blue-100 text-blue-800 px-2.5 py-1 rounded-md">Category</span>
+          <span id="modalBadge" class="text-[10px] font-black uppercase tracking-wider bg-amber-400 text-slate-900 px-2.5 py-1 rounded-md hidden">Badge</span>
+        </div>
+        <button onclick="closeProductModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-200/70 transition" aria-label="Close Product Details">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="overflow-y-auto p-5 sm:p-6 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start">
+          <div class="sm:col-span-5 bg-white rounded-xl overflow-hidden border border-slate-200 relative aspect-square flex items-center justify-center p-3">
+            <img id="modalImage" src="" alt="" onerror="handleImageFallback(this)" class="w-full h-full object-contain">
+          </div>
+
+          <div class="sm:col-span-7 space-y-3">
+            <div id="modalStockPill"></div>
+            <h3 id="modalTitle" class="text-xl sm:text-2xl font-black text-slate-900 leading-tight">Product Name</h3>
+            <p id="modalDescription" class="text-xs sm:text-sm text-slate-600 leading-relaxed">Product description goes here.</p>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+              <div class="flex items-baseline justify-between">
+                <div>
+                  <span class="text-2xl font-black text-slate-900" id="modalCasePrice">£0.00</span>
+                  <span class="text-xs text-slate-500 font-semibold"> / case (ex. VAT)</span>
+                </div>
+                <span class="text-xs font-bold text-blue-800 bg-blue-50 px-2 py-0.5 rounded border border-blue-100" id="modalUnitCost">£0.00 / unit</span>
+              </div>
+              <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-200/80 text-slate-600">
+                <span>Suggested RRP: <strong class="text-slate-900" id="modalRRP">£0.00</strong></span>
+                <span class="text-emerald-700 font-bold" id="modalMargin">Est. Margin: --%</span>
+              </div>
+            </div>
+
+            <button type="button" onclick="openPriceBeatFromModal()" class="text-xs font-bold text-blue-800 hover:text-blue-950 underline underline-offset-2 inline-flex items-center gap-1">
+              Found a cheaper trade price? Request a Price Beat →
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Wholesale Case Specifications</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <span class="text-slate-400 block text-[10px] font-bold uppercase">Pack Size</span>
+              <span class="font-extrabold text-slate-800 mt-0.5 block" id="modalPackInfo">-</span>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <span class="text-slate-400 block text-[10px] font-bold uppercase">Case Weight</span>
+              <span class="font-extrabold text-slate-800 mt-0.5 block" id="modalWeight">-</span>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <span class="text-slate-400 block text-[10px] font-bold uppercase">SKU / Barcode</span>
+              <span class="font-extrabold text-slate-800 font-mono mt-0.5 block truncate" id="modalSkuBarcode">-</span>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <span class="text-slate-400 block text-[10px] font-bold uppercase">Shelf Life</span>
+              <span class="font-extrabold text-slate-800 mt-0.5 block" id="modalShelfLife">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="modalActionFooter" class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Price-Beat Request Modal -->
+  <div id="priceBeatModal" onclick="if(event.target === this) closePriceBeatModal()" class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Price Guarantee</span>
+          <h3 class="text-lg font-black text-slate-900 mt-1">Request a Wholesale Price Beat</h3>
+        </div>
+        <button onclick="closePriceBeatModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg" aria-label="Close">✕</button>
+      </div>
+      <p class="text-xs text-slate-600">Tell us the competitor's case price and wholesaler name — we'll aim to beat it for your Northamptonshire delivery.</p>
+      <form id="priceBeatForm" onsubmit="submitPriceBeat(event)" class="space-y-3">
+        <input type="hidden" name="access_key" value="2b49b0d7-ef1b-4696-af79-e93c207305a1">
+        <input type="hidden" name="subject" value="Price-Beat Request - PalletLine Wholesale">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Product *</label>
+          <input type="text" id="pbProduct" name="product" required class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Competitor Price (£) *</label>
+            <input type="text" name="competitor_price" required placeholder="e.g. £7.99" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Your Phone / Shop *</label>
+            <input type="text" name="shop_or_phone" required placeholder="Shop & 07..." class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg">
+          </div>
+        </div>
+        <button type="submit" id="pbSubmitBtn" class="w-full bg-blue-800 hover:bg-blue-900 text-white font-black py-2.5 rounded-xl text-xs uppercase tracking-wider transition">
+          Send Price-Beat Request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Basket Drawer -->
   <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-900/60 z-40 hidden transition-opacity"></div>
   
   <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full sm:max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
     <div class="px-5 sm:px-6 py-4 sm:py-5 border-b border-slate-200 flex items-center justify-between bg-slate-900 text-white">
       <div>
         <h2 class="text-base font-black tracking-tight">Your Trade Order Basket</h2>
-        <p class="text-xs text-blue-300 font-medium">Free Next-Day Northampton Delivery</p>
+        <p class="text-xs text-blue-300 font-medium">Free 1–3 Days Northamptonshire • Weight-Quoted Outside</p>
       </div>
       <button onclick="toggleCart(false)" class="text-slate-300 hover:text-white p-2 rounded-lg bg-white/10 hover:bg-white/20 transition" aria-label="Close Basket">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -276,7 +447,6 @@
 
       <form id="checkoutForm" onsubmit="submitOrder(event)" class="hidden border-t border-slate-200 pt-5 space-y-4">
         
-        <!-- WEB3FORMS CONFIGURATION -->
         <input type="hidden" name="access_key" value="2b49b0d7-ef1b-4696-af79-e93c207305a1">
         <input type="hidden" name="subject" id="emailSubject" value="New Trade Order - PalletLine Wholesale">
         <input type="hidden" name="from_name" value="PalletLine Wholesale Website">
@@ -287,6 +457,11 @@
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Shop / Business Name *</label>
           <input type="text" id="shopName" name="shop_name" required placeholder="e.g. Abington Convenience Store" class="w-full px-3 py-2.5 text-base sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-700 focus:bg-white focus:outline-none transition">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Your Business VAT Number <span class="text-slate-400 font-normal">(Optional — for VAT invoice)</span></label>
+          <input type="text" id="customerVatNumber" name="customer_vat_number" placeholder="e.g. GB 123 4567 89" class="w-full px-3 py-2.5 text-base sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-700 focus:bg-white focus:outline-none uppercase font-mono transition">
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -301,27 +476,86 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Shop Street Address (Northampton) *</label>
-          <input type="text" id="address" name="delivery_address" required placeholder="e.g. 142 Wellingborough Road" class="w-full px-3 py-2.5 text-base sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-700 focus:bg-white focus:outline-none transition">
-        </div>
-
-        <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address (for order confirmation) *</label>
           <input type="email" id="customerEmail" name="email" inputmode="email" required placeholder="shop@email.com" class="w-full px-3 py-2.5 text-base sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-700 focus:bg-white focus:outline-none transition">
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Postcode *</label>
-            <input type="text" id="postcode" name="postcode" required placeholder="e.g. NN1 4DR" class="w-full px-3 py-2.5 text-base sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-700 focus:bg-white focus:outline-none uppercase transition">
+        <!-- Postcode Lookup + Address Picker + Manual Entry Fallback -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Postcode *</label>
+              <div class="flex gap-1.5">
+                <input 
+                  type="text" 
+                  id="postcode" 
+                  name="postcode" 
+                  oninput="handlePostcodeInput()" 
+                  required 
+                  placeholder="e.g. NN1 4DR" 
+                  class="w-full px-3 py-2 text-base sm:text-sm bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-700 focus:outline-none uppercase transition"
+                >
+                <button 
+                  type="button" 
+                  onclick="lookupPostcodeAddresses(true)" 
+                  class="px-3 py-2 bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold rounded-lg shrink-0 transition"
+                >
+                  Find
+                </button>
+              </div>
+              <p id="postcodeStatus" class="text-[11px] text-slate-500 mt-1">Enter a UK postcode to show address options.</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Delivery Area *</label>
+              <select id="deliverySlot" name="delivery_slot" onchange="updateDeliveryCalculation()" class="w-full px-3 py-2 text-base sm:text-sm bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-700 focus:outline-none">
+                <option value="Northamptonshire (Free 1-3 Day Delivery)">Northamptonshire (Free 1–3 Days)</option>
+                <option value="Outside Northamptonshire (Weight-Based Quote)">Outside Northamptonshire (Weight-Quoted)</option>
+              </select>
+            </div>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Delivery Window</label>
-            <select id="deliverySlot" name="delivery_slot" class="w-full px-3 py-2.5 text-base sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-700 focus:bg-white focus:outline-none">
-              <option>Free Next Day (Northamptonshire ONLY)</option>
-              <option>1-2 Days Delivery Outside Northamptonshire</option>
-            </select>
+
+          <!-- Selectable Address Dropdown -->
+          <div id="addressSelectWrapper" class="hidden space-y-1.5">
+            <label class="block text-xs font-semibold text-slate-700">Select Your Address</label>
+            <select 
+              id="addressDropdown" 
+              onchange="handleAddressSelection()" 
+              class="w-full px-3 py-2 text-sm bg-white border border-blue-300 rounded-lg focus:ring-2 focus:ring-blue-700 focus:outline-none"
+            ></select>
           </div>
+
+          <!-- Manual Street Address Input -->
+          <div id="manualAddressWrapper">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label class="block text-xs font-semibold text-slate-700">Delivery Street Address *</label>
+              <button 
+                type="button" 
+                id="switchToDropdownBtn" 
+                onclick="showDropdownIfAvailable()" 
+                class="hidden text-[11px] font-bold text-blue-700 hover:underline"
+              >
+                ← Back to address list
+              </button>
+            </div>
+            <input 
+              type="text" 
+              id="address" 
+              name="delivery_address" 
+              required 
+              placeholder="e.g. Shop 2, 142 Wellingborough Road" 
+              class="w-full px-3 py-2.5 text-base sm:text-sm bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-700 focus:outline-none transition"
+            >
+          </div>
+        </div>
+
+        <div id="deliveryWeightNotice" class="hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-3 text-xs leading-relaxed">
+          <strong>Outside Northamptonshire Notice:</strong> Delivery charges outside Northamptonshire are <strong>subject to change based on total order weight</strong> (<span id="outsideWeightDisplay" class="font-bold">0.0 kg</span>). We will confirm carriage before dispatch.
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Delivery / Drop-Off Notes <span class="text-slate-400 font-normal">(Optional)</span></label>
+          <textarea id="deliveryNotes" name="delivery_notes" rows="2" placeholder="e.g. Use side shutter, call on arrival, deliver to back storeroom..." class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-700 focus:bg-white focus:outline-none transition"></textarea>
         </div>
 
         <div class="pt-2">
@@ -331,7 +565,7 @@
               <input type="radio" name="payment_method" value="Cash on Delivery" checked class="mt-1 h-4 w-4 text-blue-700 focus:ring-blue-600">
               <div>
                 <span class="block text-sm font-bold text-slate-900">Cash on Delivery (COD)</span>
-                <span class="block text-xs text-slate-600">Pay driver in cash. Printed VAT invoice provided immediately.</span>
+                <span class="block text-xs text-slate-600">Pay driver in cash after inspecting stock. VAT receipt provided.</span>
               </div>
             </label>
 
@@ -339,13 +573,17 @@
               <input type="radio" name="payment_method" value="Bank Transfer on Delivery" class="mt-1 h-4 w-4 text-blue-700 focus:ring-blue-600">
               <div>
                 <span class="block text-sm font-bold text-slate-900">Bank Transfer on Delivery (BACS)</span>
-                <span class="block text-xs text-slate-600">Inspect stock at your shop door and complete instant bank transfer.</span>
+                <span class="block text-xs text-slate-600">Inspect stock on arrival and complete instant bank transfer.</span>
               </div>
             </label>
           </div>
         </div>
 
         <div class="bg-slate-100 p-4 rounded-xl space-y-2 text-sm border border-slate-200">
+          <div class="flex justify-between text-slate-600 text-xs">
+            <span>Est. Order Weight</span>
+            <span id="weightText" class="font-bold text-slate-800">0.0 kg</span>
+          </div>
           <div class="flex justify-between text-slate-600 text-xs">
             <span>Subtotal (Excl. VAT)</span>
             <span id="subtotalText">£0.00</span>
@@ -354,12 +592,12 @@
             <span>VAT (20%)</span>
             <span id="vatText">£0.00</span>
           </div>
-          <div class="flex justify-between text-slate-600 text-xs">
-            <span>Northampton Delivery</span>
-            <span class="font-bold text-emerald-700">FREE NEXT-DAY</span>
+          <div class="flex justify-between text-slate-600 text-xs items-center gap-2">
+            <span>Delivery</span>
+            <span id="deliveryFeeText" class="font-bold text-emerald-700 text-right">FREE (1–3 DAYS NORTHAMPTONSHIRE)</span>
           </div>
           <div class="flex justify-between font-black text-base text-slate-900 border-t border-slate-200 pt-2 mt-1">
-            <span>Total Payable on Delivery</span>
+            <span>Goods Total (Incl. VAT)</span>
             <span id="totalText" class="text-blue-900">£0.00</span>
           </div>
         </div>
@@ -385,21 +623,36 @@
       </div>
       <p class="text-sm text-slate-600 leading-relaxed" id="confirmationSummary"></p>
       <div id="paymentInstructionBox" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm space-y-2"></div>
-      <button onclick="closeConfirmation()" class="w-full bg-blue-800 hover:bg-blue-900 text-white font-black py-3 rounded-xl text-sm transition">
-        Done & Return to Catalog
-      </button>
+      <div class="flex flex-col sm:flex-row gap-2.5 no-print">
+        <button type="button" onclick="window.print()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm transition">
+          Print / Save Summary
+        </button>
+        <button type="button" onclick="closeConfirmation()" class="flex-1 bg-blue-800 hover:bg-blue-900 text-white font-black py-3 px-4 rounded-xl text-xs sm:text-sm transition">
+          Done & Return to Catalog
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- APPLICATION JAVASCRIPT & PRODUCT CATALOG -->
   <script>
     // =========================================================================
-    // HOW TO MANAGE YOUR PRODUCTS & WAREHOUSE STOCK:
-    // 1. stockStatus options:
-    //    - "In Stock"     -> Available to order immediately (shows stockCount)
-    //    - "In Transit"   -> Arriving soon at warehouse (allows pre-order)
-    //    - "Out of Stock" -> Unavailable (disables Add Case button)
-    // 2. stockCount: Enter exact number of cases/packs available
+    // 1. COMPANIES HOUSE, VAT & LOGO CONFIGURATION
+    // =========================================================================
+    const COMPANY_DETAILS = {
+      legalName: "PalletLine Wholesale Ltd",
+      companiesHouseNumber: "16123456",        // <-- Replace with your 8-digit Companies House number
+      jurisdiction: "England & Wales",
+      vatNumber: "GB 000 0000 00",             // <-- Replace with your UK VAT Registration Number
+      logoUrl: "logo.png",                   // <-- Filename or URL for your top-left logo
+      registeredAddress1: "Sandfield Close, Northampton",
+      registeredAddress2: "NN3 6AB, United Kingdom"
+    };
+
+    const STORAGE_KEY = "palletline_trade_profile_v1";
+
+    // =========================================================================
+    // 2. PRODUCT CATALOG & WAREHOUSE STOCK
     // =========================================================================
     const products = [
       {
@@ -407,55 +660,409 @@
         name: "Coca-Cola Original Taste (6 x 1.5l Bottles)",
         category: "Drinks",
         packInfo: "Case of 6",
+        unitsPerCase: 6,
+        weightKg: 9.4,
         price: 8.49,
-        badge: "Fast Seller",
-        stockStatus: "In Transit",
-        stockCount: 50,
-        image: "https://i.ibb.co/My6H9MPJ/Coca-Cola-Original-1-5-L-CZ.webp"
-      },
-      {
-        id: 2,
-        name: "Coca-Cola Original Taste (6 x 2.5l Bottles)",
-        category: "Drinks",
-        packInfo: "Case of 6",
-        price: 11.56,
+        suggestedRRP: 2.25,
+        sku: "PLW-CC15-06",
+        barcode: "5449000054227",
+        shelfLife: "6–9 Months (Ambient)",
+        description: "High-turnover 1.5L sharing bottles of Coca-Cola Original Taste, shrink-wrapped in heavy-duty trade packs of 6. Ideal for convenience stores, takeaways, and off-licences.",
         badge: "Fast Seller",
         stockStatus: "In Transit",
         stockCount: 30,
-        image: "https://i.ibb.co/YFCQ1NvD/Coca-Cola-Original-2-5-L-TR.webp"
+        image: "https://i.ibb.co/9H17wYhx/Coca-Cola-Original-1-5-L-CZ.webp"
+      },
+      
+      {
+        id: 2,
+        name: "Coca-Cola Original Taste (24 x 330ml Cans)",
+        category: "Drinks",
+        packInfo: "Case of 24",
+        unitsPerCase: 24,
+        weightKg: 8.26,
+        price: 10.45,
+        suggestedRRP: 1.09,
+        sku: "N/A",
+        barcode: "N/A",
+        shelfLife: "6–9 Months (Ambient)",
+        description: "High-turnover 330ml cans of Coca-Cola Original Taste, shrink-wrapped in heavy-duty trade packs of 24. Ideal for convenience stores, takeaways, and off-licences.",
+        badge: "Fast Seller",
+        stockStatus: "In Transit",
+        stockCount: 20,
+        image: "https://i.ibb.co/W4VxQCDP/Coke-Original-330ml-24-Pack.webp"
       },
       {
         id: 3,
+        name: "Coca-Cola Original Taste (6 x 2.5l Bottles)",
+        category: "Drinks",
+        packInfo: "Case of 6",
+        unitsPerCase: 6,
+        weightKg: 15.6,
+        price: 11.56,
+        suggestedRRP: 2.99,
+        sku: "PLW-CC25-06",
+        barcode: "5449000131836",
+        shelfLife: "6–9 Months (Ambient)",
+        description: "Extra-large 2.5L family-size bottles of Coca-Cola Original Taste. Strong value-per-litre offering that drives multi-buy takeaway and weekend grocery basket spend.",
+        badge: "Fast Seller",
+        stockStatus: "Out of Stock",
+        stockCount: 0,
+        image: "https://i.ibb.co/YFCQ1NvD/Coca-Cola-Original-2-5-L-TR.webp"
+      },
+      {
+        id: 4,
         name: "Diet Coke (12 x 1.5l Bottles)",
         category: "Drinks",
         packInfo: "Case of 12",
+        unitsPerCase: 12,
+        weightKg: 18.8,
         price: 15.99,
+        suggestedRRP: 2.15,
+        sku: "PLW-DC15-12",
+        barcode: "5449000054258",
+        shelfLife: "6–9 Months (Ambient)",
+        description: "Bulk 12-bottle trade case of Diet Coke 1.5L. Sugar-free staple with strong daily repeat demand across convenience retail and foodservice.",
+        badge: "Fast Seller",
+        stockStatus: "Out of Stock",
+        stockCount: 0,
+        image: "https://i.ibb.co/Q3K0MQxB/Diet-Coke-1-5-L-Pack.webp"
+      },
+      {
+        id: 5,
+        name: "Redbull (24 x 250ml Cans)",
+        category: "Drinks",
+        packInfo: "Case of 24",
+        unitsPerCase: 24,
+        weightKg: 7.2,
+        price: 19.45,
+        suggestedRRP: 1.59,
+        sku: "N/A",
+        barcode: "N/A",
+        shelfLife: "6–9 Months (Ambient)",
+        description: "Bulk 24 can trade case of Redbull 250ml. Popular staple with strong daily repeat demand across convenience retail and foodservice.",
         badge: "Fast Seller",
         stockStatus: "In Transit",
-        stockCount: 15,
-        image: "https://i.ibb.co/Q3K0MQxB/Diet-Coke-1-5-L-Pack.webp"
-      }
+        stockCount: 5,
+        image: "https://i.ibb.co/rKgNBK4F/Red-Bull-250ml-24-pack-cans-jpg.webp"
+      },
+      {
+        id: 6,
+        name: "Fanta Orange (24 x 330ml Cans)",
+        category: "Drinks",
+        packInfo: "Case of 24",
+        unitsPerCase: 24,
+        weightKg: 8.26,
+        price: 9.45,
+        suggestedRRP: 1.05,
+        sku: "N/A",
+        barcode: "N/A",
+        shelfLife: "6–9 Months (Ambient)",
+        description: "Bulk 24-can trade case of Fanta Orange. Popular staple with strong daily repeat demand across convenience retail and foodservice.",
+        badge: "Fast Seller",
+        stockStatus: "Out of Stock",
+        stockCount: 0,
+        image: "https://i.ibb.co/YT26qBPv/Fanta-Orange-24-Cans.webp"
+      },
     ];
     // =========================================================================
 
     let cart = [];
     let currentCategory = 'All';
+    let postcodeDebounceTimer = null;
+    let lastLookedUpPostcode = "";
 
-    // Helper to build the Stock Badge HTML
-    function getStockBadgeHTML(product) {
+    // =========================================================================
+    // POSTCODE ADDRESS LOOKUP & MANUAL ENTRY FALLBACK
+    // =========================================================================
+    function handlePostcodeInput() {
+      const pcInput = document.getElementById('postcode');
+      const cleaned = pcInput.value.replace(/\s+/g, '').toUpperCase();
+
+      const slotSelect = document.getElementById('deliverySlot');
+      if (cleaned.startsWith('NN')) {
+        slotSelect.value = "Northamptonshire (Free 1-3 Day Delivery)";
+      } else if (cleaned.length >= 2) {
+        slotSelect.value = "Outside Northamptonshire (Weight-Based Quote)";
+      }
+      updateDeliveryCalculation();
+
+      clearTimeout(postcodeDebounceTimer);
+      if (cleaned.length >= 5 && cleaned.length <= 7) {
+        postcodeDebounceTimer = setTimeout(() => {
+          lookupPostcodeAddresses(false);
+        }, 400);
+      }
+    }
+
+    async function lookupPostcodeAddresses(isManualClick = false) {
+      const pcInput = document.getElementById('postcode');
+      const statusEl = document.getElementById('postcodeStatus');
+      const selectWrapper = document.getElementById('addressSelectWrapper');
+      const dropdown = document.getElementById('addressDropdown');
+      const manualWrapper = document.getElementById('manualAddressWrapper');
+      const switchBtn = document.getElementById('switchToDropdownBtn');
+
+      const rawPostcode = pcInput.value.trim().toUpperCase();
+      const normalized = rawPostcode.replace(/\s+/g, '');
+
+      if (!normalized) {
+        if (isManualClick) {
+          statusEl.innerText = "Please enter a postcode first, or type your address below.";
+          statusEl.className = "text-[11px] text-amber-700 font-semibold mt-1";
+        }
+        return;
+      }
+
+      if (!isManualClick && normalized === lastLookedUpPostcode) {
+        return;
+      }
+
+      statusEl.innerText = "Looking up postcode...";
+      statusEl.className = "text-[11px] text-blue-700 font-semibold mt-1";
+
+      try {
+        const res = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(normalized)}`);
+        const data = await res.json();
+
+        if (!res.ok || !data.result) {
+          throw new Error("Postcode not found");
+        }
+
+        lastLookedUpPostcode = normalized;
+        const info = data.result;
+        const town = info.post_town || info.admin_district || "";
+        const parishOrWard = info.parish || info.ward || "";
+        const formattedPc = info.postcode || rawPostcode;
+        pcInput.value = formattedPc;
+
+        const candidates = [];
+        if (parishOrWard && parishOrWard !== town) {
+          candidates.push(`${parishOrWard}, ${town}`);
+        }
+        if (town) {
+          candidates.push(`${formattedPc} Area, ${town}`);
+        }
+
+        dropdown.innerHTML = `<option value="">-- Choose an address or enter manually --</option>`;
+        candidates.forEach(addr => {
+          const opt = document.createElement('option');
+          opt.value = addr;
+          opt.textContent = addr;
+          dropdown.appendChild(opt);
+        });
+
+        const manualOpt = document.createElement('option');
+        manualOpt.value = "__MANUAL__";
+        manualOpt.textContent = "Address not shown? Type full street address manually";
+        dropdown.appendChild(manualOpt);
+
+        selectWrapper.classList.remove('hidden');
+        manualWrapper.classList.add('hidden');
+        switchBtn.classList.add('hidden');
+
+        statusEl.innerText = `Postcode verified (${town}). Select an option or enter manually.`;
+        statusEl.className = "text-[11px] text-emerald-700 font-semibold mt-1";
+      } catch (err) {
+        selectWrapper.classList.add('hidden');
+        manualWrapper.classList.remove('hidden');
+        switchBtn.classList.add('hidden');
+        statusEl.innerText = "Address list unavailable — please enter your street address manually below.";
+        statusEl.className = "text-[11px] text-amber-700 font-semibold mt-1";
+      }
+    }
+
+    function handleAddressSelection() {
+      const dropdown = document.getElementById('addressDropdown');
+      const addressInput = document.getElementById('address');
+      const manualWrapper = document.getElementById('manualAddressWrapper');
+      const switchBtn = document.getElementById('switchToDropdownBtn');
+
+      if (dropdown.value === "__MANUAL__") {
+        addressInput.value = "";
+        manualWrapper.classList.remove('hidden');
+        switchBtn.classList.remove('hidden');
+        addressInput.focus();
+      } else if (dropdown.value) {
+        addressInput.value = dropdown.value;
+        manualWrapper.classList.remove('hidden');
+        switchBtn.classList.remove('hidden');
+        addressInput.focus();
+      }
+    }
+
+    function showDropdownIfAvailable() {
+      const selectWrapper = document.getElementById('addressSelectWrapper');
+      const manualWrapper = document.getElementById('manualAddressWrapper');
+      const dropdown = document.getElementById('addressDropdown');
+      if (dropdown && dropdown.options.length > 1) {
+        dropdown.value = "";
+        selectWrapper.classList.remove('hidden');
+        manualWrapper.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // IMAGE FALLBACK & COMPANY DETAILS
+    // =========================================================================
+    function handleImageFallback(imgEl) {
+      imgEl.onerror = null;
+      imgEl.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23f8fafc'/%3E%3Ctext x='50%25' y='47%25' dominant-baseline='middle' text-anchor='middle' fill='%23475569' font-family='Arial,sans-serif' font-weight='bold' font-size='22'%3EPalletLine Wholesale%3C/text%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%2394a3b8' font-family='Arial,sans-serif' font-size='14'%3ETrade Case Image%3C/text%3E%3C/svg%3E";
+    }
+
+    function initCompanyDetails() {
+      document.getElementById('footerCompanyName').innerText = COMPANY_DETAILS.legalName;
+      document.getElementById('chLegalName').innerText = COMPANY_DETAILS.legalName;
+      document.getElementById('chNumber').innerText = COMPANY_DETAILS.companiesHouseNumber;
+      document.getElementById('chJurisdiction').innerText = COMPANY_DETAILS.jurisdiction;
+      document.getElementById('companyVatNumber').innerText = COMPANY_DETAILS.vatNumber;
+      document.getElementById('footerAddressLine1').innerText = COMPANY_DETAILS.registeredAddress1;
+      document.getElementById('footerAddressLine2').innerText = COMPANY_DETAILS.registeredAddress2;
+      document.getElementById('copyrightName').innerText = COMPANY_DETAILS.legalName;
+
+      if (COMPANY_DETAILS.logoUrl) {
+        const logoImg = document.getElementById('topLeftLogo');
+        logoImg.src = COMPANY_DETAILS.logoUrl;
+      }
+    }
+
+    // =========================================================================
+    // SAVED SHOP PROFILE & QUICK REORDER (localStorage)
+    // =========================================================================
+    function loadSavedShopProfile() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+
+        if (data.shop) {
+          if (data.shop.shopName) document.getElementById('shopName').value = data.shop.shopName;
+          if (data.shop.vatNumber) document.getElementById('customerVatNumber').value = data.shop.vatNumber;
+          if (data.shop.contactName) document.getElementById('contactName').value = data.shop.contactName;
+          if (data.shop.phone) document.getElementById('phone').value = data.shop.phone;
+          if (data.shop.address) document.getElementById('address').value = data.shop.address;
+          if (data.shop.email) document.getElementById('customerEmail').value = data.shop.email;
+          if (data.shop.postcode) document.getElementById('postcode').value = data.shop.postcode;
+          if (data.shop.deliverySlot) document.getElementById('deliverySlot').value = data.shop.deliverySlot;
+          if (data.shop.deliveryNotes) document.getElementById('deliveryNotes').value = data.shop.deliveryNotes;
+        }
+
+        if (data.shop && data.shop.shopName && Array.isArray(data.lastItems) && data.lastItems.length > 0) {
+          document.getElementById('savedShopLabel').innerText = data.shop.shopName;
+          document.getElementById('reorderBanner').classList.remove('hidden');
+        }
+      } catch (e) {}
+    }
+
+    function saveShopProfile(orderedItems) {
+      try {
+        const payload = {
+          shop: {
+            shopName: document.getElementById('shopName').value.trim(),
+            vatNumber: document.getElementById('customerVatNumber').value.trim(),
+            contactName: document.getElementById('contactName').value.trim(),
+            phone: document.getElementById('phone').value.trim(),
+            address: document.getElementById('address').value.trim(),
+            email: document.getElementById('customerEmail').value.trim(),
+            postcode: document.getElementById('postcode').value.trim().toUpperCase(),
+            deliverySlot: document.getElementById('deliverySlot').value,
+            deliveryNotes: document.getElementById('deliveryNotes').value.trim()
+          },
+          lastItems: orderedItems.map(i => ({ id: i.id, qty: i.qty }))
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        if (payload.shop.shopName && payload.lastItems.length > 0) {
+          document.getElementById('savedShopLabel').innerText = payload.shop.shopName;
+          document.getElementById('reorderBanner').classList.remove('hidden');
+        }
+      } catch (e) {}
+    }
+
+    function reorderLastBasket() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (!Array.isArray(data.lastItems)) return;
+
+        cart = [];
+        data.lastItems.forEach(saved => {
+          const prod = products.find(p => p.id === saved.id);
+          if (prod && prod.stockStatus !== "Out of Stock" && prod.stockCount > 0) {
+            cart.push({ ...prod, qty: Math.min(saved.qty, prod.stockCount) });
+          }
+        });
+        updateCartUI();
+        toggleCart(true);
+      } catch (e) {}
+    }
+
+    function clearSavedShop() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById('reorderBanner').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // NORTHAMPTONSHIRE VS. OUTSIDE NORTHAMPTONSHIRE DELIVERY LOGIC
+    // =========================================================================
+    function isNorthamptonshireOrder() {
+      const slot = document.getElementById('deliverySlot').value;
+      const postcode = document.getElementById('postcode').value.trim().toUpperCase();
+
+      if (slot.includes("Outside Northamptonshire")) {
+        return false;
+      }
+      if (postcode.length >= 2 && !postcode.startsWith("NN")) {
+        return false;
+      }
+      return true;
+    }
+
+    function getTotalOrderWeightKg() {
+      return cart.reduce((sum, item) => sum + ((item.weightKg || 10) * item.qty), 0);
+    }
+
+    function updateDeliveryCalculation() {
+      const totalWeight = getTotalOrderWeightKg();
+      const inNorthants = isNorthamptonshireOrder();
+      const weightText = document.getElementById('weightText');
+      const deliveryFeeText = document.getElementById('deliveryFeeText');
+      const notice = document.getElementById('deliveryWeightNotice');
+      const outsideWeightDisplay = document.getElementById('outsideWeightDisplay');
+
+      if (weightText) {
+        weightText.innerText = `${totalWeight.toFixed(1)} kg`;
+      }
+
+      if (inNorthants) {
+        deliveryFeeText.innerText = "FREE (1–3 DAYS NORTHAMPTONSHIRE)";
+        deliveryFeeText.className = "font-bold text-emerald-700 text-right";
+        notice.classList.add('hidden');
+      } else {
+        deliveryFeeText.innerText = `SUBJECT TO WEIGHT (${totalWeight.toFixed(1)} kg)`;
+        deliveryFeeText.className = "font-bold text-amber-700 text-right";
+        outsideWeightDisplay.innerText = `${totalWeight.toFixed(1)} kg`;
+        notice.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // CATALOG & PRODUCT CARDS
+    // =========================================================================
+    function getStockBadgeHTML(product, inline = false) {
+      const posClass = inline ? 'inline-flex' : 'absolute bottom-2.5 right-2.5 shadow-sm';
       if (product.stockStatus === "Out of Stock" || product.stockCount <= 0) {
-        return `<span class="absolute bottom-3 right-3 bg-red-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg shadow-sm flex items-center gap-1.5">
+        return `<span class="${posClass} bg-red-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg items-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-white"></span> Out of Stock
         </span>`;
       }
       if (product.stockStatus === "In Transit") {
-        return `<span class="absolute bottom-3 right-3 bg-blue-700 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg shadow-sm flex items-center gap-1.5">
+        return `<span class="${posClass} bg-blue-700 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg items-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span> In Transit (${product.stockCount} incoming)
         </span>`;
       }
-      // Default: In Stock
       const isLow = product.stockCount <= 20;
-      return `<span class="absolute bottom-3 right-3 ${isLow ? 'bg-amber-600' : 'bg-emerald-700'} text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg shadow-sm flex items-center gap-1.5">
+      return `<span class="${posClass} ${isLow ? 'bg-amber-600' : 'bg-emerald-700'} text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg items-center gap-1.5">
         <span class="w-1.5 h-1.5 rounded-full bg-white"></span> In Stock • ${product.stockCount} cases
       </span>`;
     }
@@ -466,9 +1073,39 @@
       const searchMobile = document.getElementById('mobileSearchInput').value.toLowerCase();
       const query = searchDesktop || searchMobile;
 
+      if (currentCategory === 'Alcohol') {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border border-slate-200 rounded-3xl p-6 sm:p-12 text-center shadow-xs max-w-3xl mx-auto my-2">
+            <div class="w-14 h-14 bg-amber-100 text-amber-700 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </div>
+            <span class="inline-block bg-amber-100 text-amber-800 text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+              Category Currently Unavailable
+            </span>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-3">
+              Alcohol Wholesale Lines — Coming Soon
+            </h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-6">
+              Our <strong>Alcohol</strong> category is currently unavailable because we are in the process of acquiring our <strong>AWRS (Alcohol Wholesaler Registration Scheme)</strong> approval from HMRC to be able to provide a wider variety of products.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button onclick="setCategory('All')" class="bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-sm">
+                Browse Available Stock
+              </button>
+              <a href="tel:07988209946" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition">
+                Enquire on Trade Hotline: 07988 209946
+              </a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
       const filtered = products.filter(p => {
         const matchesCat = currentCategory === 'All' || p.category === currentCategory;
-        const matchesSearch = p.name.toLowerCase().includes(query) || p.packInfo.toLowerCase().includes(query);
+        const matchesSearch = p.name.toLowerCase().includes(query) || p.packInfo.toLowerCase().includes(query) || (p.sku && p.sku.toLowerCase().includes(query));
         return matchesCat && matchesSearch;
       });
 
@@ -481,19 +1118,26 @@
         const isOutOfStock = product.stockStatus === "Out of Stock" || product.stockCount <= 0;
         const isInTransit = product.stockStatus === "In Transit";
         const maxOrderQty = product.stockCount > 0 ? product.stockCount : 1;
+        const unitCost = (product.price / (product.unitsPerCase || 1)).toFixed(2);
 
         return `
         <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-lg transition group ${isOutOfStock ? 'opacity-80' : ''}">
-          <div>
-            <div class="relative h-44 sm:h-48 bg-slate-100 overflow-hidden">
-              <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover ${isOutOfStock ? 'grayscale' : 'group-hover:scale-105'} transition duration-300">
-              ${product.badge ? `<span class="absolute top-3 left-3 bg-amber-400 text-slate-900 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg shadow-sm">${product.badge}</span>` : ''}
+          <div onclick="openProductModal(${product.id})" class="cursor-pointer">
+            <div class="relative h-48 sm:h-52 bg-white border-b border-slate-100 p-3 flex items-center justify-center overflow-hidden">
+              <img src="${product.image}" alt="${product.name}" onerror="handleImageFallback(this)" class="w-full h-full object-contain ${isOutOfStock ? 'grayscale' : 'group-hover:scale-105'} transition duration-300">
+              ${product.badge ? `<span class="absolute top-2.5 left-2.5 bg-amber-400 text-slate-900 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg shadow-sm">${product.badge}</span>` : ''}
               ${getStockBadgeHTML(product)}
             </div>
             <div class="p-4 sm:p-5">
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-700">${product.category}</span>
-              <h3 class="font-extrabold text-slate-900 text-base mt-1 leading-snug">${product.name}</h3>
-              <p class="text-xs text-slate-500 mt-1.5 font-medium">${product.packInfo}</p>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-700">${product.category}</span>
+                <span class="text-[11px] font-bold text-slate-400 group-hover:text-blue-700 transition flex items-center gap-1">
+                  Details
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 group-hover:text-blue-800 transition text-base mt-1 leading-snug">${product.name}</h3>
+              <p class="text-xs text-slate-500 mt-1.5 font-medium">${product.packInfo} • <span class="text-slate-700 font-semibold">£${unitCost}/unit</span> • ${product.weightKg}kg</p>
             </div>
           </div>
 
@@ -504,7 +1148,7 @@
                 <span class="text-[10px] text-slate-400 font-semibold"> ex. VAT</span>
               </div>
               <span class="text-[11px] font-bold ${isInTransit ? 'text-blue-700 bg-blue-50' : 'text-emerald-600 bg-emerald-50'} px-2 py-0.5 rounded">
-                ${isInTransit ? 'Pre-Order Dispatch' : 'Free Next-Day'}
+                ${isInTransit ? 'Pre-Order' : 'Free 1–3d NN'}
               </span>
             </div>
 
@@ -514,7 +1158,6 @@
               </button>
             ` : `
               <div class="flex items-center gap-2">
-                <!-- Touch-friendly mobile stepper -->
                 <div class="flex items-center bg-slate-100 border border-slate-200 rounded-xl overflow-hidden shrink-0">
                   <button type="button" onclick="adjustCardQty(${product.id}, -1)" class="w-8 h-10 flex items-center justify-center font-black text-slate-700 hover:bg-slate-200 active:bg-slate-300 transition">-</button>
                   <input 
@@ -541,6 +1184,164 @@
       `}).join('');
     }
 
+    // =========================================================================
+    // PRODUCT DETAIL & PRICE-BEAT MODALS
+    // =========================================================================
+    let activeModalProductName = "";
+
+    function openProductModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      activeModalProductName = product.name;
+
+      const isOutOfStock = product.stockStatus === "Out of Stock" || product.stockCount <= 0;
+      const isInTransit = product.stockStatus === "In Transit";
+      const units = product.unitsPerCase || 1;
+      const unitCostExVat = product.price / units;
+      const unitCostIncVat = unitCostExVat * 1.20;
+      const rrp = product.suggestedRRP || 0;
+
+      let marginText = "Trade Line";
+      if (rrp > 0) {
+        const marginPct = (((rrp - unitCostIncVat) / rrp) * 100).toFixed(0);
+        marginText = `Est. Retail Margin: ~${marginPct}%`;
+      }
+
+      document.getElementById('modalCategory').innerText = product.category;
+      const badgeEl = document.getElementById('modalBadge');
+      if (product.badge) {
+        badgeEl.innerText = product.badge;
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.classList.add('hidden');
+      }
+
+      document.getElementById('modalImage').src = product.image;
+      document.getElementById('modalImage').alt = product.name;
+      document.getElementById('modalStockPill').innerHTML = getStockBadgeHTML(product, true);
+      document.getElementById('modalTitle').innerText = product.name;
+      document.getElementById('modalDescription').innerText = product.description || `Bulk wholesale pack (${product.packInfo}) available for free 1–3 day delivery across Northamptonshire.`;
+
+      document.getElementById('modalCasePrice').innerText = `£${product.price.toFixed(2)}`;
+      document.getElementById('modalUnitCost').innerText = `£${unitCostExVat.toFixed(2)} / unit (ex. VAT)`;
+      document.getElementById('modalRRP').innerText = rrp > 0 ? `£${rrp.toFixed(2)} each` : 'Standard Retail';
+      document.getElementById('modalMargin').innerText = marginText;
+
+      document.getElementById('modalPackInfo').innerText = product.packInfo;
+      document.getElementById('modalWeight').innerText = `${product.weightKg || 10} kg / case`;
+      document.getElementById('modalSkuBarcode').innerText = `${product.sku || 'PLW'} • ${product.barcode || ''}`;
+      document.getElementById('modalShelfLife').innerText = product.shelfLife || 'Ambient Storage';
+
+      const footer = document.getElementById('modalActionFooter');
+      if (isOutOfStock) {
+        footer.innerHTML = `
+          <button disabled class="w-full bg-slate-200 text-slate-500 text-xs font-black uppercase tracking-wider py-3.5 px-4 rounded-xl cursor-not-allowed">
+            Currently Out of Stock
+          </button>
+        `;
+      } else {
+        footer.innerHTML = `
+          <div class="flex items-center justify-between sm:justify-start gap-2 shrink-0">
+            <div class="flex items-center bg-white border border-slate-300 rounded-xl overflow-hidden">
+              <button type="button" onclick="adjustModalQty(${product.id}, -1)" class="w-9 h-10 flex items-center justify-center font-black text-slate-700 hover:bg-slate-100 transition">-</button>
+              <input 
+                type="number" 
+                inputmode="numeric"
+                id="modal-qty-${product.id}" 
+                value="1" 
+                min="1" 
+                max="${product.stockCount}" 
+                class="w-11 h-10 text-center text-sm font-black bg-transparent focus:outline-none"
+              >
+              <button type="button" onclick="adjustModalQty(${product.id}, 1)" class="w-9 h-10 flex items-center justify-center font-black text-slate-700 hover:bg-slate-100 transition">+</button>
+            </div>
+            <div class="flex gap-1">
+              <button type="button" onclick="addModalDelta(${product.id}, 5)" class="px-2.5 h-10 rounded-lg bg-slate-200/80 hover:bg-slate-300 text-slate-800 text-xs font-black transition">+5</button>
+              <button type="button" onclick="addModalDelta(${product.id}, 10)" class="px-2.5 h-10 rounded-lg bg-slate-200/80 hover:bg-slate-300 text-slate-800 text-xs font-black transition">+10</button>
+            </div>
+          </div>
+          <button 
+            onclick="addToCartFromModal(${product.id})" 
+            class="flex-1 bg-blue-800 hover:bg-blue-900 active:scale-99 text-white text-xs sm:text-sm font-black uppercase tracking-wider h-11 px-4 rounded-xl transition shadow-md"
+          >
+            ${isInTransit ? 'Reserve Cases' : 'Add Cases to Basket'}
+          </button>
+        `;
+      }
+
+      document.getElementById('productModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function adjustModalQty(productId, delta) {
+      const product = products.find(p => p.id === productId);
+      const input = document.getElementById(`modal-qty-${productId}`);
+      if (!product || !input) return;
+      let val = parseInt(input.value) || 1;
+      val = Math.max(1, Math.min(product.stockCount, val + delta));
+      input.value = val;
+    }
+
+    function addModalDelta(productId, amount) {
+      const product = products.find(p => p.id === productId);
+      const input = document.getElementById(`modal-qty-${productId}`);
+      if (!product || !input) return;
+      const current = parseInt(input.value) || 0;
+      input.value = Math.max(1, Math.min(product.stockCount, current + amount));
+    }
+
+    function addToCartFromModal(productId) {
+      const modalInput = document.getElementById(`modal-qty-${productId}`);
+      const qty = modalInput ? Math.max(1, parseInt(modalInput.value) || 1) : 1;
+      closeProductModal();
+      addToCart(productId, qty);
+    }
+
+    function openPriceBeatFromModal() {
+      closeProductModal();
+      document.getElementById('pbProduct').value = activeModalProductName;
+      document.getElementById('priceBeatModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePriceBeatModal() {
+      document.getElementById('priceBeatModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    async function submitPriceBeat(event) {
+      event.preventDefault();
+      const btn = document.getElementById('pbSubmitBtn');
+      btn.innerText = "Sending...";
+      btn.disabled = true;
+
+      try {
+        const formData = new FormData(document.getElementById('priceBeatForm'));
+        const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: formData });
+        const data = await res.json();
+        if (data.success) {
+          alert("Price-beat request sent! Our team will review and get back to you.");
+          document.getElementById('priceBeatForm').reset();
+          closePriceBeatModal();
+        } else {
+          alert("Could not send request: " + data.message);
+        }
+      } catch (e) {
+        alert("Network error. Please try again.");
+      } finally {
+        btn.innerText = "Send Price-Beat Request";
+        btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // CATEGORY, SEARCH & BASKET LOGIC
+    // =========================================================================
     function adjustCardQty(productId, delta) {
       const product = products.find(p => p.id === productId);
       const input = document.getElementById(`qty-${productId}`);
@@ -553,25 +1354,32 @@
     function setCategory(cat) {
       currentCategory = cat;
       document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isAlcoholBtn = btn.innerText.includes('Alcohol');
         if (btn.innerText.includes(cat) || (cat === 'All' && btn.innerText.includes('All'))) {
-          btn.className = "cat-btn active bg-blue-800 text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition";
+          btn.className = `cat-btn active bg-blue-800 text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition ${isAlcoholBtn ? 'inline-flex items-center gap-1.5' : ''}`;
         } else {
-          btn.className = "cat-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition";
+          btn.className = `cat-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition ${isAlcoholBtn ? 'inline-flex items-center gap-1.5' : ''}`;
         }
       });
       renderProducts();
     }
 
     function filterProducts() {
+      const searchDesktop = document.getElementById('searchInput').value.trim();
+      const searchMobile = document.getElementById('mobileSearchInput').value.trim();
+      if ((searchDesktop || searchMobile) && currentCategory === 'Alcohol') {
+        setCategory('All');
+        return;
+      }
       renderProducts();
     }
 
-    function addToCart(productId) {
+    function addToCart(productId, overrideQty = null) {
       const product = products.find(p => p.id === productId);
       if (!product || product.stockStatus === "Out of Stock" || product.stockCount <= 0) return;
 
       const qtyInput = document.getElementById(`qty-${productId}`);
-      const requestedQty = Math.max(1, parseInt(qtyInput.value) || 1);
+      const requestedQty = overrideQty !== null ? overrideQty : Math.max(1, parseInt(qtyInput ? qtyInput.value : 1) || 1);
 
       const existing = cart.find(item => item.id === productId);
       const currentInCart = existing ? existing.qty : 0;
@@ -588,7 +1396,7 @@
         cart.push({ ...product, qty: allowedToAdd });
       }
 
-      qtyInput.value = 1;
+      if (qtyInput) qtyInput.value = 1;
       updateCartUI();
       toggleCart(true);
     }
@@ -622,7 +1430,7 @@
         container.innerHTML = `
           <div class="text-center py-12">
             <p class="text-slate-500 text-sm font-medium mb-1">Your wholesale basket is empty.</p>
-            <p class="text-xs text-slate-400">Add soft drinks or cleaning supplies to begin.</p>
+            <p class="text-xs text-slate-400">Add trade cases to begin an order.</p>
           </div>
         `;
         checkoutForm.classList.add('hidden');
@@ -633,11 +1441,11 @@
 
       container.innerHTML = cart.map(item => `
         <div class="flex items-center justify-between gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <img src="${item.image}" class="w-12 h-12 object-cover rounded-lg shrink-0">
+          <img src="${item.image}" onerror="handleImageFallback(this)" class="w-12 h-12 object-contain bg-white p-1 rounded-lg border border-slate-100 shrink-0">
           <div class="flex-1 min-w-0">
             <div class="text-xs font-extrabold text-slate-900 truncate">${item.name}</div>
             <div class="text-[11px] text-slate-500 font-medium">
-              £${item.price.toFixed(2)} / case ${item.stockStatus === 'In Transit' ? '• <span class="text-blue-700 font-bold">In Transit</span>' : ''}
+              £${item.price.toFixed(2)} / case • ${((item.weightKg || 10) * item.qty).toFixed(1)}kg ${item.stockStatus === 'In Transit' ? '• <span class="text-blue-700 font-bold">In Transit</span>' : ''}
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -655,6 +1463,8 @@
       document.getElementById('subtotalText').innerText = `£${subtotal.toFixed(2)}`;
       document.getElementById('vatText').innerText = `£${vat.toFixed(2)}`;
       document.getElementById('totalText').innerText = `£${total.toFixed(2)}`;
+
+      updateDeliveryCalculation();
     }
 
     function toggleCart(open) {
@@ -675,30 +1485,42 @@
       event.preventDefault();
 
       const btn = document.getElementById('submitOrderBtn');
-      btn.innerText = "Processing Order & Sending Emails...";
+      btn.innerText = "Processing Order & Sending Confirmation...";
       btn.disabled = true;
 
       const shopName = document.getElementById('shopName').value;
+      const customerVat = document.getElementById('customerVatNumber').value.trim().toUpperCase() || "Not Provided";
       const address = document.getElementById('address').value;
       const postcode = document.getElementById('postcode').value.toUpperCase();
       const slot = document.getElementById('deliverySlot').value;
+      const notes = document.getElementById('deliveryNotes').value.trim() || "None";
       const paymentMethod = document.querySelector('input[name="payment_method"]:checked').value;
       const subtotal = document.getElementById('subtotalText').innerText;
       const vat = document.getElementById('vatText').innerText;
       const totalAmount = document.getElementById('totalText').innerText;
+      const totalWeight = getTotalOrderWeightKg().toFixed(1);
+      const inNorthants = isNorthamptonshireOrder();
+      const deliverySummaryText = inNorthants
+        ? "FREE (1–3 Day Delivery — Northamptonshire)"
+        : `SUBJECT TO CHANGE BASED ON ORDER WEIGHT (${totalWeight} kg — Outside Northamptonshire)`;
       const orderRef = "PL-" + Math.floor(100000 + Math.random() * 900000);
 
-      let itemsListText = cart.map(i => `- ${i.qty}x ${i.name} [${i.stockStatus}] (£${(i.price * i.qty).toFixed(2)})`).join('\n');
+      let itemsListText = cart.map(i => `- ${i.qty}x ${i.name} [${i.stockStatus}, ${((i.weightKg || 10) * i.qty).toFixed(1)}kg] (£${(i.price * i.qty).toFixed(2)})`).join('\n');
       
       const fullOrderSummary = `
 ORDER REFERENCE: #${orderRef}
+SUPPLIER: ${COMPANY_DETAILS.legalName} (Co. No: ${COMPANY_DETAILS.companiesHouseNumber} | VAT: ${COMPANY_DETAILS.vatNumber})
 ----------------------------------------
 SHOP NAME: ${shopName}
+CUSTOMER VAT NO: ${customerVat}
 CONTACT: ${document.getElementById('contactName').value}
 PHONE: ${document.getElementById('phone').value}
 EMAIL: ${document.getElementById('customerEmail').value}
 DELIVERY ADDRESS: ${address}, ${postcode}
-DELIVERY: FREE NEXT-DAY (${slot})
+DELIVERY ZONE: ${slot}
+EST. ORDER WEIGHT: ${totalWeight} kg
+DELIVERY TERMS: ${deliverySummaryText}
+DELIVERY NOTES: ${notes}
 PAYMENT METHOD: ${paymentMethod}
 ----------------------------------------
 ORDERED ITEMS:
@@ -706,12 +1528,12 @@ ${itemsListText}
 ----------------------------------------
 Subtotal: ${subtotal}
 VAT (20%): ${vat}
-Delivery: FREE NEXT-DAY
-TOTAL PAYABLE: ${totalAmount}
+Delivery: ${deliverySummaryText}
+GOODS TOTAL (INCL. VAT): ${totalAmount}
       `.trim();
 
       document.getElementById('hiddenOrderDetails').value = fullOrderSummary;
-      document.getElementById('emailSubject').value = `New Order #${orderRef} from ${shopName} (${paymentMethod})`;
+      document.getElementById('emailSubject').value = `New Order #${orderRef} from ${shopName} (${inNorthants ? 'Northants Free' : totalWeight + 'kg Outside'})`;
 
       const formElement = document.getElementById('checkoutForm');
       const formData = new FormData(formElement);
@@ -724,10 +1546,15 @@ TOTAL PAYABLE: ${totalAmount}
         const result = await response.json();
 
         if (result.success) {
-          document.getElementById('orderRefDisplay').innerText = `Order Reference: #${orderRef}`;
+          saveShopProfile(cart);
+
+          document.getElementById('orderRefDisplay').innerText = `Order Reference: #${orderRef} • ${totalWeight} kg`;
 
           document.getElementById('confirmationSummary').innerHTML = `
-            Thank you, <strong>${shopName}</strong>. Your trade order for <strong>Free Next-Day Delivery</strong> to <strong>${address}, ${postcode}</strong> has been transmitted successfully to our Northampton depot.
+            Thank you, <strong>${shopName}</strong>. Your trade order for delivery to <strong>${address}, ${postcode}</strong> has been transmitted to our Northampton depot.<br>
+            <span class="block mt-2 text-xs font-semibold ${inNorthants ? 'text-emerald-700' : 'text-amber-800'}">
+              Delivery: ${deliverySummaryText}
+            </span>
           `;
 
           const instructionBox = document.getElementById('paymentInstructionBox');
@@ -735,17 +1562,17 @@ TOTAL PAYABLE: ${totalAmount}
             instructionBox.innerHTML = `
               <div class="font-bold text-slate-900">Selected Payment: Cash on Delivery</div>
               <p class="text-slate-600 text-xs leading-relaxed">
-                Please have <strong>${totalAmount}</strong> (incl. VAT) ready in cash when our PalletLine driver arrives tomorrow. Your official VAT receipt will be handed over immediately.
+                Goods total: <strong>${totalAmount}</strong> (incl. VAT)${!inNorthants ? ` — final delivery charge for <strong>${totalWeight} kg</strong> outside Northamptonshire will be confirmed prior to dispatch.` : ' (Free 1–3 day Northamptonshire delivery).'} Your VAT receipt (VAT No: ${COMPANY_DETAILS.vatNumber}) will be provided upon payment.
               </p>
             `;
           } else {
             instructionBox.innerHTML = `
               <div class="font-bold text-blue-900">Selected Payment: Bank Transfer on Delivery (BACS)</div>
               <p class="text-slate-600 text-xs leading-relaxed">
-                Pay <strong>${totalAmount}</strong> via Faster Payments upon delivery arrival using your Order Reference <strong>#${orderRef}</strong>:
+                Goods total: <strong>${totalAmount}</strong> (incl. VAT)${!inNorthants ? ` — final delivery charge for <strong>${totalWeight} kg</strong> outside Northamptonshire will be confirmed prior to dispatch.` : ' (Free 1–3 day Northamptonshire delivery).'}
               </p>
               <div class="bg-white p-2.5 rounded-lg border border-slate-200 text-xs font-mono text-slate-800 mt-1">
-                Account Name: PalletLine Wholesale Ltd<br>
+                Account Name: ${COMPANY_DETAILS.legalName}<br>
                 Sort Code: 20-61-51 • Account No: 83920144<br>
                 Reference: #${orderRef}
               </div>
@@ -771,6 +1598,16 @@ TOTAL PAYABLE: ${totalAmount}
       document.getElementById('confirmationModal').classList.add('hidden');
     }
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProductModal();
+        closePriceBeatModal();
+        toggleCart(false);
+      }
+    });
+
+    initCompanyDetails();
+    loadSavedShopProfile();
     renderProducts();
     updateCartUI();
   </script>
