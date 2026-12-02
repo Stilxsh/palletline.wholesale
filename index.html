@@ -50,11 +50,21 @@
         <!-- Top-Left Logo + Brand Text -->
         <a href="#" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <div class="h-10 sm:h-12 min-w-[44px] sm:min-w-[52px] px-2 rounded-xl bg-slate-950 border border-slate-700/80 flex items-center justify-center overflow-hidden shrink-0">
-            <img 
-              id="topLeftLogo" 
-              src="logo.png" 
-              alt="PalletLine Wholesale Logo" 
-              onerror="this.style.display='none'; document.getElementById('topLeftLogoFallback').style.display='inline-flex';" 
+            <img
+              id="topLeftLogo"
+              src="/logo.png"
+              alt="PalletLine Wholesale Logo"
+              onerror="
+                const paths = ['./logo.png', 'assets/logo.png', '/assets/logo.png', 'images/logo.png', '/images/logo.png', 'img/logo.png', '/Logo.png', './Logo.png', '/logo.PNG'];
+                const tried = parseInt(this.dataset.tried || '0', 10);
+                if (tried < paths.length) {
+                  this.dataset.tried = tried + 1;
+                  this.src = paths[tried];
+                } else {
+                  this.style.display = 'none';
+                  document.getElementById('topLeftLogoFallback').style.display = 'inline-flex';
+                }
+              "
               class="h-8 sm:h-10 w-auto max-w-[120px] object-contain"
             >
             <span id="topLeftLogoFallback" style="display:none;" class="text-[10px] font-black uppercase tracking-wider text-amber-400 px-1">Logo</span>
@@ -67,8 +77,8 @@
 
         <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-300">
           <a href="#catalog" class="hover:text-amber-400 transition">Trade Catalog</a>
-          <a href="#about" class="hover:text-amber-400 transition">About & Guarantee</a>
-          <a href="#company-info" class="hover:text-amber-400 transition">Company & VAT</a>
+          <a href="#about" class="hover:text-amber-400 transition">About &amp; Guarantee</a>
+          <a href="#company-info" class="hover:text-amber-400 transition">Company &amp; VAT</a>
         </nav>
       </div>
 
